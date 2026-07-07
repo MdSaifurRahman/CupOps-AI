@@ -15,13 +15,32 @@ Repository: [github.com/MdSaifurRahman/CupOps-AI](https://github.com/MdSaifurRah
 
 ## Step 2: Push Code (Single Branch Only)
 
+**If push fails with `Permission denied to mdsaifur-rahman-wbd`**, re-authenticate as `MdSaifurRahman`:
+
+```bash
+gh auth logout -h github.com -u mdsaifur-rahman-wbd
+gh auth login -h github.com
+gh auth setup-git
+```
+
+Then run the push script:
+
+```bash
+cd "/Users/mrahman/Documents/DOCS/PROMPT WARS/cupops-ai"
+chmod +x scripts/push.sh
+./scripts/push.sh
+```
+
+Or manually:
+
 ```bash
 cd "/Users/mrahman/Documents/DOCS/PROMPT WARS/cupops-ai"
 
-git init -b main
-git add -A
-git commit -m "Initial commit: CupOps AI FIFA 2026 command center"
+export GIT_DIR="/tmp/cupops-ai-git"
+export GIT_WORK_TREE="$(pwd)"
 
+git add -A
+git -c commit.gpgsign=false commit -m "CupOps AI FIFA 2026 command center" || true
 git remote add origin https://github.com/MdSaifurRahman/CupOps-AI.git
 git push -u origin main
 ```
