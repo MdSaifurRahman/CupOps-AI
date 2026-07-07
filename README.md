@@ -65,10 +65,11 @@ Set `GEMINI_API_KEY` in Vercel project settings or `.env` for local dev.
 
 ## Deploy to Vercel
 
-1. Push code to a **public** GitHub repo (single `main` branch only)
-2. Import repo at [vercel.com/new](https://vercel.com/new)
+1. Push code first: `./scripts/push.sh` (see [`AUTH_FIX.md`](AUTH_FIX.md) if auth fails)
+2. Import repo at [vercel.com/new](https://vercel.com/new) → **MdSaifurRahman/CupOps-AI**
 3. Add environment variable: `GEMINI_API_KEY`
-4. Deploy — your live URL goes in this README
+4. Deploy — or run `./scripts/deploy.sh` from CLI
+5. Update the **Live Demo** line above with your Vercel URL and push again
 
 ## Architecture
 
@@ -114,7 +115,7 @@ If Gemini API is unavailable, a rules-based brief generator produces structured 
 - [ ] Repo size < 10 MB (no `node_modules` committed)
 - [ ] `.env` not committed; `.env.example` present
 - [ ] Live demo URL in README
-- [ ] Submit repo URL on [Hack2skill Portal](https://hack2skill.com/event/pwvirtual1)
+- [ ] Submit repo URL on [Hack2skill Portal](https://hack2skill.com/event/pwvirtual1) — see [`HACK2SKILL.md`](HACK2SKILL.md)
 
 ## License
 
